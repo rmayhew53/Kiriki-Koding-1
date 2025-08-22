@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiriki Koding 1: Roll Reporting</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pyodide for running Python -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .section-title {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .code-editor {
+            background-color: #1f2937;
+            color: #d1d5db;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 250px;
+            font-family: 'monospace';
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid #374151;
+        }
+        .console-area {
+            background-color: #000000;
+            color: #16a34a; /* Green text for output */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 150px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'monospace';
+            font-size: 0.9rem;
+            border: 1px solid #374151;
+        }
+        .btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            background-color: #a5b4fc;
+            cursor: not-allowed;
+        }
+        .instructions ul {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+        .instructions li {
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container space-y-10">
+        <!-- Header Section -->
+        <div class="text-center">
+            <h1 class="text-4xl font-bold text-gray-800">Kiriki Koding 1</h1>
+            <p class="text-lg text-gray-600 mt-2">Kiriki Roll Reporting</p>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="space-y-4">
+            <h2 class="text-2xl section-title">Introduction: Modeling a Dice Roll</h2>
+            <p class="text-gray-700">
+                Welcome to your first Kiriki Koding worksheet! The goal of the game Kiriki is to roll two dice and get a sum that is higher than the previous player's.
+                In this exercise, we will use Python to model a single roll of the dice. We'll use <strong>variables</strong> to store the result of each die and then use <strong>print statements</strong> to report the outcome to the user.
+            </p>
+        </div>
+
+        <!-- Coding Challenge Section -->
+        <div class="space-y-4">
+            <h2 class="text-2xl section-title">Your Coding Challenge</h2>
+            <div class="instructions text-gray-700 space-y-4">
+                <p>Follow the steps below. Edit the code in the editor to complete the tasks. Click "Run My Code" to see your results in the console!</p>
+                
+                <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-2">Part A: Report the Roll</h3>
+                    <ul class="space-y-2">
+                        <li>The code already simulates rolling two dice and stores them in `die1` and `die2`.</li>
+                        <li><strong>Your Task:</strong> Add a new variable called `roll_sum` that stores the sum of `die1` and `die2`.</li>
+                        <li><strong>Your Task:</strong> Add a `print()` statement to display the results in a friendly message, like: `You rolled a 4 and a 5, for a total of 9.`</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-800 mb-2">Part B: Identify Special Rolls</h3>
+                    <p>In Kiriki, some rolls are special. A roll of <strong>1 and 2</strong> is called "Kiriki", and a roll of <strong>1 and 1</strong> is a "Double 1".</p>
+                    <ul class="space-y-2">
+                        <li><strong>Your Task:</strong> Add `if`, `elif`, and `else` statements to your code.</li>
+                        <li>If the roll is a "Double 1", print a message like `You rolled a Double 1!`.</li>
+                        <li>If the roll is "Kiriki" (a 1 and a 2, in any order), print `You rolled Kiriki!`.</li>
+                        <li>Otherwise (for any other roll), just print the regular roll report from Part A.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Editor -->
+        <div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Python Code Editor</h3>
+            <textarea id="codeEditor" class="w-full h-64 resize-y text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 code-editor" spellcheck="false">
+# Kiriki Koding 1: Starter Code
+import random
+
+# Simulate rolling two six-sided dice
+die1 = random.randint(1, 6)
+die2 = random.randint(1, 6)
+
+# --- YOUR CODE FOR PART A GOES BELOW ---
+# 1. Create a 'roll_sum' variable to hold the total of die1 and die2.
+
+
+# 2. Print the results in a friendly message.
+#    Example: print(f"You rolled a {die1} and a {die2}, for a total of {roll_sum}.")
+
+
+# --- YOUR CODE FOR PART B GOES BELOW ---
+# 3. Add if/elif/else statements to check for special rolls.
+#    - HINT for Kiriki: (die1 == 1 and die2 == 2) or (die1 == 2 and die2 == 1)
+
+
+print(f"Die 1 was: {die1}")
+print(f"Die 2 was: {die2}")
+
+</textarea>
+            <div class="text-center mt-6">
+                <button id="runCodeButton" class="btn">Run My Code</button>
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="space-y-4">
+            <h2 class="text-xl font-semibold section-title">Console Output</h2>
+            <div id="outputConsole" class="console-area">
+                Click "Run My Code" to see the output here.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const codeEditor = document.getElementById('codeEditor');
+        const outputConsole = document.getElementById('outputConsole');
+        const runCodeButton = document.getElementById('runCodeButton');
+
+        let pyodide;
+        let isPyodideReady = false;
+
+        // Function to initialize Pyodide
+        async function initializePyodide() {
+            outputConsole.textContent = 'Loading Python interpreter... Please wait.';
+            runCodeButton.disabled = true;
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputConsole.textContent = 'Python interpreter is ready. Click "Run My Code" to begin!';
+                console.log('Pyodide loaded successfully.');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputConsole.textContent = 'Failed to load the Python interpreter. Please refresh the page to try again.';
+            } finally {
+                runCodeButton.disabled = false;
+            }
+        }
+
+        // Function to run Python code
+        async function runPythonCode(code) {
+            if (!isPyodideReady) {
+                outputConsole.textContent = 'Interpreter is not ready. Please wait.';
+                return;
+            }
+            outputConsole.textContent = 'Running code...';
+            try {
+                // Set up a custom stdout to capture print statements
+                await pyodide.runPythonAsync(`
+                    import sys
+                    import io
+                    sys.stdout = io.StringIO()
+                `);
+                // Run the user's code
+                await pyodide.runPythonAsync(code);
+                // Get the captured output
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputConsole.textContent = output.trim() || 'Your code ran successfully, but produced no output.';
+            } catch (error) {
+                // Display any errors that occur
+                outputConsole.textContent = `An error occurred:\n${error.message}`;
+            }
+        }
+
+        // Event listener for the run button
+        runCodeButton.addEventListener('click', () => {
+            const userCode = codeEditor.value;
+            runPythonCode(userCode);
+        });
+
+        // Initialize Pyodide when the page loads
+        window.onload = initializePyodide;
+    </script>
+</body>
+</html>
